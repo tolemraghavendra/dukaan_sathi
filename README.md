@@ -1,3 +1,4 @@
+<<<<<<< HEAD
 # Dukaan Sathi
 
 Voice-first business assistant prototype for a hackathon.
@@ -24,3 +25,6 @@ Voice-first business assistant prototype for a hackathon.
 - Browser Speech Recognition API
 
 This is a frontend prototype. Data is stored only in memory and resets when the page is refreshed.
+=======
+# python-workshop
+>>>>>>> 833a8507d7d71c7d8fd5dfb9ebb5f2634844d25a
