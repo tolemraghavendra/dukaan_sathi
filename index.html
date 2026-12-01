@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Dukaan Sathi</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="app">
+    <aside class="sidebar">
+      <div class="brand">🛍️ <span>Dukaan Sathi</span></div>
+      <p class="tagline">Your voice-first business assistant</p>
+      <button class="nav active" data-page="dashboard">Dashboard</button>
+      <button class="nav" data-page="sales">Sales</button>
+      <button class="nav" data-page="expenses">Expenses</button>
+      <button class="nav" data-page="stock">Stock</button>
+      <button class="nav" data-page="payments">Payments</button>
+    </aside>
+
+    <main class="main">
+      <header>
+        <div>
+          <p class="eyebrow">WELCOME BACK</p>
+          <h1 id="pageTitle">Business Dashboard</h1>
+        </div>
+        <button id="voiceBtn" class="voice-btn">🎙️ Start speaking</button>
+      </header>
+
+      <section id="dashboard" class="page active">
+        <div class="hero">
+          <div>
+            <p class="eyebrow">DUKAAN SATHI AI</p>
+            <h2>Manage your shop with your voice.</h2>
+            <p>Say what you need and Dukaan Sathi turns it into a business action.</p>
+            <button class="primary" onclick="startVoice()">Try voice command</button>
+          </div>
+          <div class="assistant">🤖</div>
+        </div>
+
+        <div class="cards">
+          <div class="card"><span>Today's Sales</span><strong id="salesTotal">₹8,450</strong><small>↑ 12% this week</small></div>
+          <div class="card"><span>Expenses</span><strong id="expenseTotal">₹3,200</strong><small>Tracked today</small></div>
+          <div class="card"><span>Pending Payments</span><strong id="paymentTotal">₹5,600</strong><small>4 customers</small></div>
+          <div class="card"><span>Low Stock</span><strong id="stockTotal">3 items</strong><small>Needs attention</small></div>
+        </div>
+
+        <div class="grid">
+          <div class="panel">
+            <h3>Recent activity</h3>
+            <div id="activityList" class="activity"></div>
+          </div>
+          <div class="panel">
+            <h3>Try saying...</h3>
+            <div class="commands">
+              <button onclick="demoCommand('Add expense 500 for stock')">“Add expense ₹500 for stock”</button>
+              <button onclick="demoCommand('Record sale 800')">“Record sale ₹800”</button>
+              <button onclick="demoCommand('Remind me about Ramesh payment tomorrow')">“Remind me about Ramesh tomorrow”</button>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section id="sales" class="page"><div class="panel"><h3>Sales</h3><form id="salesForm"><input id="saleAmount" type="number" placeholder="Sale amount ₹" required><input id="saleNote" placeholder="Product / note"><button class="primary">Add sale</button></form><div id="salesList" class="list"></div></div></section>
+      <section id="expenses" class="page"><div class="panel"><h3>Expenses</h3><form id="expenseForm"><input id="expenseAmount" type="number" placeholder="Expense amount ₹" required><input id="expenseNote" placeholder="Expense reason"><button class="primary">Add expense</button></form><div id="expenseList" class="list"></div></div></section>
+      <section id="stock" class="page"><div class="panel"><h3>Stock</h3><div id="stockList" class="list"></div></div></section>
+      <section id="payments" class="page"><div class="panel"><h3>Payment reminders</h3><form id="paymentForm"><input id="customer" placeholder="Customer name" required><input id="paymentAmount" type="number" placeholder="Amount ₹" required><input id="paymentDue" type="date"><button class="primary">Add reminder</button></form><div id="paymentList" class="list"></div></div></section>
+    </main>
+  </div>
+  <div id="toast"></div>
+  <script src="script.js"></script>
+</body>
+</html>
